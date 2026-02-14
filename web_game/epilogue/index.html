@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Find Me - Epilogue</title>
+    <base href="../">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div id="start-screen" class="screen active">
+        <div class="background-container">
+            <img id="bridge-bg" src="assets/start_screen/bridge.png" alt="Bridge background" class="background-image" onerror="console.error('Bridge image not found.')">
+            <div class="hero-container">
+                <h1 class="game-title">FIND ME</h1>
+                <button id="start-button" class="pixel-button">START</button>
+                <img id="couple-sprite" src="assets/start_screen/start_couple.png" alt="Grace and Daniel" class="couple-sprite" onerror="console.error('Couple sprite not found.')">
+            </div>
+        </div>
+    </div>
+    <div id="game-screen" class="screen">
+        <div class="scene-container">
+            <img id="scene-background" src="" alt="Scene background" class="background-image">
+            <div id="speech-bubble" class="speech-bubble hidden">
+                <div class="speech-bubble-content">
+                    <div class="speech-text" id="speech-text"></div>
+                </div>
+                <div class="speech-tail"></div>
+            </div>
+            <div id="narration-box" class="narration-box hidden">
+                <div class="narration-content">
+                    <div class="narration-text" id="narration-text"></div>
+                </div>
+            </div>
+            <div id="notification-window" class="notification-window hidden">
+                <div class="notification-content">
+                    <div class="notification-text" id="notification-text"></div>
+                </div>
+            </div>
+            <div id="tap-indicator" class="tap-indicator hidden"><span>Tap to continue</span></div>
+            <div id="game-dim" class="game-dim hidden"></div>
+            <div id="game-overlay-layer" class="game-overlay-layer hidden"></div>
+            <div id="chapter-title" class="chapter-title hidden">
+                <div class="chapter-title-line1"></div>
+                <div class="chapter-title-line2"></div>
+            </div>
+            <div id="characters-layer" class="characters-layer"></div>
+            <div id="interactive-items-layer" class="interactive-items-layer"></div>
+            <div id="scene-text-boxes-layer" class="scene-text-boxes-layer hidden"></div>
+            <div id="fullscreen-overlay" class="fullscreen-overlay hidden">
+                <img id="fullscreen-overlay-image" src="" alt="Full screen overlay" class="fullscreen-overlay-image">
+                <button id="fullscreen-close-btn" class="fullscreen-close-btn hidden">Close</button>
+            </div>
+            <button id="scene-start-button" class="scene-start-button pixel-button hidden">START</button>
+            <div id="debug-overlay" class="debug-overlay hidden"><div id="debug-info" class="debug-info"></div></div>
+        </div>
+    </div>
+    <audio id="bgm" loop preload="auto"><source src="assets/audio/rpg_loop.wav" type="audio/wav"></audio>
+    <script>window.START_CHAPTER = 'epilogue'; window.SKIP_START_SCREEN = true;</script>
+    <script src="storyData.js"></script>
+    <script src="gameEngine.js?v=2"></script>
+    <script src="game.js"></script>
+</body>
+</html>

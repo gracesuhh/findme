@@ -1,0 +1,295 @@
+/* Duck Game - Retro 2D pixel mini-game */
+/* Mounted inside #game-overlay-layer */
+
+.dg-root {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: url('assets/grass.png') center center / cover no-repeat;
+    background-color: #6b8e23;
+    image-rendering: pixelated;
+    image-rendering: -moz-crisp-edges;
+    image-rendering: crisp-edges;
+    font-family: 'Courier New', monospace;
+}
+
+.dg-root * {
+    image-rendering: pixelated;
+    image-rendering: -moz-crisp-edges;
+    image-rendering: crisp-edges;
+}
+
+/* HUD - Lives */
+.dg-lives {
+    position: absolute;
+    top: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 20;
+    display: flex;
+    gap: 8px;
+}
+
+.dg-heart {
+    width: 32px;
+    height: 32px;
+    object-fit: contain;
+}
+
+/* Game world (positioning context for sprites) */
+.dg-world {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+.dg-world>* {
+    pointer-events: auto;
+}
+
+/* Daniel (player) - slightly bigger, original aspect ratio preserved */
+.dg-daniel {
+    position: absolute;
+    width: 252px;
+    height: 252px;
+    z-index: 10;
+    transition: none;
+}
+
+.dg-daniel img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: contain;
+    object-position: center center;
+}
+
+.dg-daniel.dg-flip {
+    transform: scaleX(-1);
+}
+
+.dg-daniel.dg-blink {
+    animation: dg-blink 100ms steps(1) 4;
+}
+
+@keyframes dg-blink {
+
+    0%,
+    100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.3;
+    }
+}
+
+/* Ducks - 3x scale, bounce animation, above Ceci */
+.dg-duck {
+    position: absolute;
+    width: 120px;
+    height: 120px;
+    z-index: 18;
+    animation: dg-duck-bounce 0.5s ease-in-out infinite;
+}
+
+.dg-duck img {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+/* Duck waddle: more left–right movement than up–down */
+@keyframes dg-duck-bounce {
+
+    0%,
+    100% {
+        transform: translate(0, 0);
+    }
+
+    25% {
+        transform: translate(-10px, -6px);
+    }
+
+    50% {
+        transform: translate(0, -10px);
+    }
+
+    75% {
+        transform: translate(10px, -6px);
+    }
+}
+
+.dg-duck.dg-duck-flip {
+    animation: dg-duck-bounce-flip 0.5s ease-in-out infinite;
+}
+
+@keyframes dg-duck-bounce-flip {
+
+    0%,
+    100% {
+        transform: scaleX(-1) translate(0, 0);
+    }
+
+    25% {
+        transform: scaleX(-1) translate(-10px, -6px);
+    }
+
+    50% {
+        transform: scaleX(-1) translate(0, -10px);
+    }
+
+    75% {
+        transform: scaleX(-1) translate(10px, -6px);
+    }
+}
+
+/* Poop - 3x scale */
+.dg-poop {
+    position: absolute;
+    width: 72px;
+    height: 72px;
+    z-index: 4;
+}
+
+.dg-poop img {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+/* Ceci (goal) - slightly bigger than ducks, top-right, aspect ratio preserved */
+.dg-ceci {
+    position: absolute;
+    width: 140px;
+    height: 140px;
+    z-index: 15;
+}
+
+.dg-ceci img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: contain;
+    object-position: center center;
+}
+
+/* Modals - pixel border, no gradients */
+.dg-modal-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0, 0, 0, 0.5);
+}
+
+.dg-modal {
+    background: #F5F5DC;
+    border: 4px solid #000;
+    box-shadow: 0 0 0 2px #fff, 4px 4px 0 #000, 6px 6px 0 #000;
+    padding: 2rem 2.5rem;
+    text-align: center;
+    max-width: 90%;
+}
+
+.dg-modal-title {
+    font-size: 1.25rem;
+    font-weight: bold;
+    color: #000;
+    margin-bottom: 1.25rem;
+    line-height: 1.4;
+}
+
+.dg-modal .dg-btn {
+    font-family: 'Courier New', monospace;
+    font-size: 1rem;
+    padding: 0.6rem 1.5rem;
+    background: #FF8C00;
+    color: #fff;
+    border: 3px solid #000;
+    cursor: pointer;
+    box-shadow: 3px 3px 0 #000;
+}
+
+.dg-modal .dg-btn:hover {
+    background: #FF9900;
+}
+
+/* Intro overlay (before Play) */
+.dg-intro-overlay {
+    background: rgba(0, 0, 0, 0.55);
+}
+
+.dg-intro-modal .dg-intro-text {
+    font-size: 1.2rem;
+    line-height: 1.5;
+    margin-bottom: 1.5rem;
+}
+
+.dg-play-btn {
+    font-size: 1.1rem;
+    padding: 0.65rem 2rem;
+}
+
+/* Screen shake */
+.dg-root.dg-shake {
+    animation: dg-shake 200ms steps(2) 2;
+}
+
+@keyframes dg-shake {
+
+    0%,
+    100% {
+        transform: translate(0, 0);
+    }
+
+    25% {
+        transform: translate(-4px, -2px);
+    }
+
+    75% {
+        transform: translate(4px, 2px);
+    }
+}
+
+/* Debug: show hitbox borders (set CONFIG.debugHitboxes = true in JS) */
+.dg-debug .dg-daniel {
+    outline: 2px solid #e00;
+    outline-offset: -2px;
+}
+
+.dg-debug .dg-duck {
+    outline: 2px solid #0a0;
+    outline-offset: -2px;
+}
+
+.dg-debug .dg-poop {
+    outline: 2px solid #840;
+    outline-offset: -2px;
+}
+
+.dg-debug .dg-ceci {
+    outline: 2px solid #08f;
+    outline-offset: -2px;
+}
+
+/* Daniel's hurt box (bottom half only – you get penalized when this overlaps duck/poop) */
+.dg-debug-hurtbox {
+    position: absolute;
+    left: 0;
+    top: 0;
+    box-sizing: border-box;
+    background: rgba(255, 165, 0, 0.35);
+    border: 2px solid orange;
+    pointer-events: none;
+    z-index: 9;
+}

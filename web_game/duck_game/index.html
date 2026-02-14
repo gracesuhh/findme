@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Duck Game</title>
+    <link rel="stylesheet" href="duck_game.css">
+</head>
+<body>
+    <div id="duck-game-container" style="position:fixed;top:0;left:0;right:0;bottom:0;"></div>
+    <script src="duck_game.js"></script>
+    <script>
+        (function () {
+            var container = document.getElementById('duck-game-container');
+            if (window.startDuckGame && container) {
+                startDuckGame(container, { assetBase: 'assets/' });
+            }
+        })();
+    </script>
+</body>
+</html>
